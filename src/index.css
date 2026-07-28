@@ -1,0 +1,252 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Outfit:wght@300..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg-base: #f0ecfd;
+  --color-bg-dot: #ded7f9;
+  --color-text-main: #3d2f62;
+  --color-text-sub: #786b9b;
+  --color-text-title: #231145;
+  --color-primary: #9b7bf6;
+  --color-primary-dark: #7b59e3;
+  --color-primary-light: #e8e3ff;
+  --color-accent-pink: #ff7597;
+  --color-card-bg: rgba(255, 255, 255, 0.9);
+  
+  --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-handwritten: 'Caveat', cursive;
+
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-base);
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  background-image: radial-gradient(var(--color-bg-dot) 1.5px, transparent 1.5px);
+  background-size: 24px 24px;
+}
+
+/* Custom Envelope pocket classes (harder to express modularly in standard tailwind utilities due to custom 3D layers) */
+.envelope-wrapper {
+  position: relative;
+  width: 300px;
+  height: 200px;
+  cursor: pointer;
+  perspective: 1000px;
+}
+
+.envelope {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ffb7c5;
+  border-radius: 0 0 16px 16px;
+  box-shadow: 0 15px 35px rgba(255, 117, 151, 0.2);
+  transition: transform 0.4s ease;
+  transform-style: preserve-3d;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-bottom: 100px solid #ffa3b4;
+  bottom: 0;
+  left: 0;
+  border-radius: 0 0 16px 16px;
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  z-index: 10;
+  border-top: 100px solid transparent;
+  border-bottom: 100px solid transparent;
+  border-left: 150px solid #ffaec0;
+  top: 0;
+  left: 0;
+  border-radius: 0 0 0 16px;
+}
+
+.envelope-right-wing {
+  position: absolute;
+  z-index: 10;
+  border-top: 100px solid transparent;
+  border-bottom: 100px solid transparent;
+  border-right: 150px solid #ffaec0;
+  top: 0;
+  right: 0;
+  border-radius: 0 0 16px 0;
+}
+
+.envelope-flap {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-left: 150px solid transparent;
+  border-right: 150px solid transparent;
+  border-top: 100px solid #ffb7c5;
+  top: 0;
+  left: 0;
+  z-index: 15;
+  transform-origin: top;
+  transition: transform 0.4s ease, z-index 0.2s;
+}
+
+.envelope-wrapper.open .envelope-flap {
+  transform: rotateX(180deg);
+  z-index: 5;
+}
+
+.envelope-letter {
+  position: absolute;
+  width: 90%;
+  height: 85%;
+  background: white;
+  left: 5%;
+  bottom: 5px;
+  border-radius: 12px;
+  z-index: 8;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  transition: transform 0.4s ease-out;
+}
+
+.envelope-wrapper.open .envelope-letter {
+  transform: translateY(-80px);
+}
+
+.wax-seal {
+  position: absolute;
+  top: calc(50% - 25px);
+  left: calc(50% - 25px);
+  width: 50px;
+  height: 50px;
+  background: radial-gradient(#ff3b68, #e60037);
+  border-radius: 50%;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  box-shadow: 0 4px 10px rgba(230, 0, 55, 0.4), inset 0 2px 4px rgba(255,255,255,0.3);
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.wax-seal:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.envelope-wrapper.open .wax-seal {
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.3s ease, opacity 0.3s;
+}
+
+/* Custom waves divider */
+.grid-waves {
+  width: 100%;
+  height: 14px;
+  background-image: radial-gradient(circle at 10px -7px, transparent 8px, var(--color-primary-dark) 8px, var(--color-primary-dark) 9px, transparent 9px);
+  background-size: 20px 20px;
+  opacity: 0.15;
+  margin: 10px 0;
+}
+
+/* Float item animations */
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(4deg);
+  }
+}
+
+.float-item {
+  animation: float-slow 4s ease-in-out infinite;
+}
+
+/* Custom slide arrows styling */
+.carousel-arrow {
+  box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+}
+
+/* Page transitions */
+.fade-in {
+  animation: fadeIn 0.6s ease forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Extra Small Mobile (320px viewport overrides for custom envelope pixels) */
+@media (max-width: 360px) {
+  .envelope-wrapper {
+    width: 240px;
+    height: 160px;
+  }
+  .envelope::before {
+    border-left-width: 120px;
+    border-right-width: 120px;
+    border-bottom-width: 80px;
+  }
+  .envelope::after {
+    border-top-width: 80px;
+    border-bottom-width: 80px;
+    border-left-width: 120px;
+  }
+  .envelope-right-wing {
+    border-top-width: 80px;
+    border-bottom-width: 80px;
+    border-right-width: 120px;
+  }
+  .envelope-flap {
+    border-left-width: 120px;
+    border-right-width: 120px;
+    border-top-width: 80px;
+  }
+  .envelope-letter {
+    padding: 10px;
+  }
+  .wax-seal {
+    width: 40px;
+    height: 40px;
+    top: calc(50% - 20px);
+    left: calc(50% - 20px);
+    font-size: 16px;
+  }
+}

@@ -4,7 +4,8 @@ import { SVGAssets } from './SVGAssets';
 import MusicPlayer from './MusicPlayer';
 
 export default function Dashboard({ 
-  onNext, 
+  onNext,
+  onBack,
   isPlaying, 
   setIsPlaying, 
   currentTime, 
@@ -15,6 +16,16 @@ export default function Dashboard({
 }) {
   return (
     <div className="fade-in flex flex-col items-center w-full">
+      {/* Back Button */}
+      <div className="self-start mb-2">
+        <button
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary-dark bg-primary-light hover:bg-primary-brand/20 px-4 py-2 rounded-full border border-primary-brand/20 shadow-sm transition-all hover:-translate-x-0.5 hover:shadow-md"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><path d="M19 12H5"/><path d="m12 5-7 7 7 7"/></svg>
+          Back
+        </button>
+      </div>
       {/* Hello Kitty Avatar */}
       <div className="w-[90px] h-[90px] rounded-full border-4 border-primary-brand/50 p-[3px] shadow-lg shadow-primary-brand/20 mb-4 bg-white">
         <SVGAssets.HelloKitty />

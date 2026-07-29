@@ -57,9 +57,24 @@ function App() {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [slideIndex, setSlideIndex] = useState(0);
-  const [clickedFlowerIdx, setClickedFlowerIdx] = useState(null);
+
+  // Load selected flower from localStorage on init
+  const [clickedFlowerIdx, setClickedFlowerIdx] = useState(() => {
+    const saved = localStorage.getItem('loveNote_selectedFlower');
+    return saved !== null ? Number(saved) : null;
+  });
 
   const audioRef = useRef(null);
+
+  // Persist selected flower to localStorage whenever it changes
+  const handleSetClickedFlower = (idx) => {
+    setClickedFlowerIdx(idx);
+    if (idx === null) {
+      localStorage.removeItem('loveNote_selectedFlower');
+    } else {
+      localStorage.setItem('loveNote_selectedFlower', String(idx));
+    }
+  };
 
   useEffect(() => {
     if (audioRef.current) {
@@ -106,7 +121,7 @@ function App() {
     if (audioRef.current) { audioRef.current.pause(); audioRef.current.currentTime = 0; }
     setCurrentTime(0);
     setSlideIndex(0);
-    setClickedFlowerIdx(null);
+    handleSetClickedFlower(null);
     setScreen('envelope');
   };
 
@@ -138,6 +153,7 @@ function App() {
         {screen === 'dashboard' && (
           <Dashboard
             onNext={() => setScreen('album')}
+            onBack={() => { setIsEnvelopeOpen(false); setScreen('envelope'); }}
             isPlaying={isPlaying}
             setIsPlaying={setIsPlaying}
             currentTime={currentTime}
@@ -154,6 +170,7 @@ function App() {
             slideIndex={slideIndex}
             setSlideIndex={setSlideIndex}
             onNext={() => setScreen('adore')}
+            onBack={() => setScreen('dashboard')}
           />
         )}
 
@@ -161,15 +178,19 @@ function App() {
           <Adore
             adoreConfig={GIFT_CONFIG.adoreReasons}
             clickedIdx={clickedFlowerIdx}
-            setClickedIdx={setClickedFlowerIdx}
+            setClickedIdx={handleSetClickedFlower}
             onNext={() => setScreen('letter')}
+            onBack={() => setScreen('album')}
           />
         )}
 
         {screen === 'letter' && (
           <LoveLetter
             letterConfig={GIFT_CONFIG.letter}
+            adoreConfig={GIFT_CONFIG.adoreReasons}
+            selectedFlowerIdx={clickedFlowerIdx}
             onReset={handleReset}
+            onBack={() => setScreen('adore')}
           />
         )}
       </div>

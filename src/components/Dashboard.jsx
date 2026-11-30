@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Heart, MessageCircle, PhoneCall, Video } from 'lucide-react';
 import { Strokes, Underline } from './EnvelopeArt';
 // import MusicPlayer from './MusicPlayer';
@@ -23,7 +23,7 @@ export default function Dashboard({
       <div className="hello-content fade-in">
         <div className="hello-portrait" aria-hidden="true">
           <Heart className="hello-portrait-heart" size={18} />
-          <img src="/last-img.png" alt="" width={1254} height={1254} />
+          <img src="/last-img.webp" alt="" width={1254} height={1254} />
           <Heart className="hello-portrait-heart" size={18} />
         </div>
 

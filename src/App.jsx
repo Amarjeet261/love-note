@@ -10,6 +10,13 @@ import { TopBar } from './components/ui';
 
 // The pages after the envelope, in order
 const STEPS = ['hello', 'album', 'reasons', 'cake', 'letter'];
+const SCREEN_IMAGES = {
+  hello: ['/sec-bg.webp', '/last-img.webp'],
+  album: ['/third-bg-img.webp', ...NOTE.album.photos.map(({ src }) => src).filter(Boolean)],
+  reasons: ['/fourth-bg.webp', '/flower.webp'],
+  cake: ['/five-bg.webp'],
+  letter: ['/six-bg.webp', '/screen-six-box.webp', '/last-icon.webp', '/last-img.webp'],
+};
 const FLOWER_KEY = 'birthdayNote_selectedFlower';
 const HISTORY_KEY = 'birthdayNoteScreen';
 
@@ -77,6 +84,17 @@ function App() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [screen]);
+
+  useEffect(() => {
+    const images = SCREEN_IMAGES[STEPS[step + 1]];
+    if (!images) return;
+
+    for (const src of images) {
+      const image = new Image();
+      image.fetchPriority = 'low';
+      image.src = src;
+    }
+  }, [step]);
 
   useEffect(() => {
     const audio = audioRef.current;

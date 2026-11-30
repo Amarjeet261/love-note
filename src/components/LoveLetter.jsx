@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { Heart, RotateCcw } from 'lucide-react';
 import { Strokes } from './EnvelopeArt';
 import './LoveLetter.css';
@@ -9,10 +9,10 @@ export default function LoveLetter({ content, chosenReason, onReset }) {
   return (
     <div className="letter-content">
       <div className="letter-envelope">
-        <img className="letter-pocket letter-pocket-back" src="/screen-six-box.png" alt="" />
+        <img className="letter-pocket letter-pocket-back" src="/screen-six-box.webp" alt="" />
         <article className="letter-paper">
           <div className="letter-medallion" aria-hidden="true">
-            <span><img src="/last-img.png" alt="" width={1254} height={1254} /></span>
+            <span><img src="/last-img.webp" alt="" width={1254} height={1254} /></span>
             <Heart size={14} fill="currentColor" />
           </div>
           <h1 className="letter-greeting">
@@ -47,7 +47,7 @@ export default function LoveLetter({ content, chosenReason, onReset }) {
             ))}
           </div>
         </article>
-        <img className="letter-pocket letter-pocket-front" src="/screen-six-box.png" alt={content.footer} />
+        <img className="letter-pocket letter-pocket-front" src="/screen-six-box.webp" alt={content.footer} />
       </div>
 
       <div className="reasons-action letter-action">

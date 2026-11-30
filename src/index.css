@@ -240,7 +240,7 @@ input:focus-visible {
 
 .hello-bg::before,
 .hello-bg::after {
-  background: url('/sec-bg.png') no-repeat top / 100% auto;
+  background: url('/sec-bg.webp') no-repeat top / 100% auto;
 }
 
 .hello-bg::before {
@@ -263,7 +263,7 @@ input:focus-visible {
 .album-bg::before,
 .album-bg::after {
   margin: 0 -1.75%;
-  background: url('/third-bg-img.png') no-repeat top / 100% auto;
+  background: url('/third-bg-img.webp') no-repeat top / 100% auto;
 }
 
 .album-bg::before {

@@ -1,7 +1,7 @@
 .reasons-panel {
   padding-top: 20px;
   padding-bottom: 78px;
-  background: #f3e3fb url('/fourth-bg.png') center / 103% 103% no-repeat;
+  background: #f3e3fb url('/fourth-bg.webp') center / 103% 103% no-repeat;
 }
 
 :is(.reasons-panel, .cake-panel, .letter-panel) nav {
@@ -161,7 +161,7 @@
   width: 108px;
   max-width: 100%;
   height: 64px;
-  background: url('/flower.png') var(--sprite-x) var(--sprite-y) / 360px 240px no-repeat;
+  background: url('/flower.webp') var(--sprite-x) var(--sprite-y) / 360px 240px no-repeat;
 }
 
 .reason-card:nth-child(3n + 2) .reason-art {

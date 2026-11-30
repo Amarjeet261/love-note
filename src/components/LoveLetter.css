@@ -1,8 +1,8 @@
-﻿.letter-panel {
+.letter-panel {
   max-width: 510px;
   padding-top: 8px;
   padding-bottom: 57px;
-  background: #f0e1fc url('/six-bg.png') center / 103% 103% no-repeat;
+  background: #f0e1fc url('/six-bg.webp') center / 103% 103% no-repeat;
 }
 
 .letter-panel nav {
@@ -193,7 +193,7 @@
 .letter-sticker {
   width: min(46px, 100%);
   aspect-ratio: 1;
-  background: url('/last-icon.png') left center / 300% 100% no-repeat;
+  background: url('/last-icon.webp') left center / 300% 100% no-repeat;
 }
 
 .letter-sticker-cake {

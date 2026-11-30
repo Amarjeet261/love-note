@@ -1,8 +1,8 @@
-﻿.cake-panel {
+.cake-panel {
   max-width: 792px;
   padding-top: 14px;
   padding-bottom: 49px;
-  background: #f3e5fc url('/five-bg.png') center / 103% 104% no-repeat;
+  background: #f3e5fc url('/five-bg.webp') center / 103% 104% no-repeat;
 }
 
 .cake-header {

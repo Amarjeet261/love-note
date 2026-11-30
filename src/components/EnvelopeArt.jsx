@@ -41,20 +41,20 @@ export function Underline({ className = '' }) {
   );
 }
 
-// One picture (public/balloon.png) is used for both sides; the left one is mirrored
+// One picture (public/balloon.webp) is used for both sides; the left one is mirrored
 export function BalloonBunch({ side, className = '' }) {
   return (
     <img
-      src="/balloon.png"
+      src="/balloon.webp"
       alt=""
       className={`float-item pointer-events-none select-none ${side === 'left' ? '[scale:-1_1]' : '[animation-delay:1.5s]'} ${className}`}
     />
   );
 }
 
-// public/flage.png hangs from the top-left corner and is mirrored on the right
+// public/flage.webp hangs from the top-left corner and is mirrored on the right
 function Bunting({ className = '' }) {
-  return <img src="/flage.png" alt="" className={`select-none ${className}`} />;
+  return <img src="/flage.webp" alt="" className={`select-none ${className}`} />;
 }
 
 export function PartyPuppy() {

@@ -34,10 +34,11 @@ export default function Envelope({ content, seal, isOpen, onOpen }) {
 
           <div className="relative w-[clamp(152px,45vw,208px)]">
             <img
-              src="/happy-birthday-girl.png"
+              src="/happy-birthday-girl.webp"
               alt="Birthday girl smiling in front of her cake"
               width={1399}
               height={1124}
+              fetchPriority="high"
               className="block w-full h-auto"
             />
             <Sparkle className="absolute -left-4 top-8 w-3" />

@@ -37,22 +37,22 @@ export const NOTE = {
     subtitle: "proof that we've had way too much fun",
     photos: [
       {
-        src: '/our-first-meet.png',
+        src: '/our-first-meet.webp',
         alt: 'Our first meet',
         caption: 'Our first meet, the start of so many good memories.',
       },
       {
-        src: '/chat.png',
+        src: '/chat.webp',
         alt: 'Our chats',
         caption: 'A quick hello always turned into a long chat.',
       },
       {
-        src: '/voice-call.png',
+        src: '/voice-call.webp',
         alt: 'Our voice calls',
         caption: 'Hearing your voice always made my day better.',
       },
       {
-        src: '/vedio-call.png',
+        src: '/vedio-call.webp',
         alt: 'Our video calls',
         caption: 'Even through a screen, it felt like you were right here.',
       },

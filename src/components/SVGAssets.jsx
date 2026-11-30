@@ -304,7 +304,7 @@ export const SVGAssets = {
 
   FlowerDaisy: () => (
     <svg viewBox="0 0 40 40" width="40" height="40">
-      <g fill="#FFF">
+      <g fill="#FFF" stroke="#B7A8E6" strokeWidth="1">
         <circle cx="20" cy="11" r="5" />
         <circle cx="20" cy="29" r="5" />
         <circle cx="11" cy="20" r="5" />

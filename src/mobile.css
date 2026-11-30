@@ -1,0 +1,206 @@
+﻿@media (max-width: 639px) {
+  .note-layout {
+    min-height: 100svh;
+    padding: max(10px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right))
+      max(14px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  }
+
+  .note-layout [data-screen] {
+    padding-inline: clamp(12px, 4vw, 22px);
+    border-radius: 24px;
+  }
+
+  .note-layout nav > button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .note-layout nav > button:first-child {
+    padding-inline: 12px;
+  }
+
+  .note-layout h1 {
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .note-layout [data-screen='envelope'] h1 {
+    font-size: clamp(25px, 7vw, 32px);
+    line-height: 1.15;
+  }
+
+  .note-layout [data-screen='envelope'] button:not(.envelope-wrapper),
+  .note-layout .reasons-action button {
+    min-height: 46px;
+  }
+
+  .note-layout [data-screen='envelope'] > span {
+    display: none;
+  }
+
+  .envelope-illustration > svg {
+    width: clamp(58px, 20vw, 88px);
+  }
+
+  .note-player {
+    gap: 9px;
+    padding: 10px;
+    margin-block: 14px;
+  }
+
+  .note-player input[type='range'] {
+    display: block;
+    min-height: 24px;
+    margin-top: 0;
+  }
+
+  .note-player button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .note-layout [data-screen='album'] {
+    padding-bottom: clamp(65px, 18vw, 88px);
+  }
+
+  .album-action {
+    width: min(80%, 246px);
+    margin-top: 19px;
+  }
+
+  .album-action button {
+    min-height: 44px;
+    gap: 6px;
+    padding: 8px 10px;
+    font-size: 12px;
+    line-height: 1.2;
+  }
+
+  .album-action button svg {
+    width: 16px;
+    height: 16px;
+  }
+
+  .album-carousel {
+    position: relative;
+    padding-inline: 14px;
+  }
+
+  .album-carousel > button {
+    position: absolute;
+    z-index: 1;
+    top: 39%;
+    width: 44px;
+    height: 44px;
+    transform: translateY(-50%);
+  }
+
+  .album-carousel > button:first-child {
+    left: 0;
+  }
+
+  .album-carousel > button:last-child {
+    right: 0;
+  }
+
+  .album-carousel figcaption {
+    min-height: 54px;
+  }
+
+  .reasons-panel {
+    padding-top: 12px;
+    padding-bottom: clamp(65px, 18vw, 98px);
+  }
+
+  .reasons-panel .reasons-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .reason-card {
+    min-height: 106px;
+  }
+
+  .reason-text {
+    text-wrap: balance;
+  }
+
+  .reasons-action {
+    margin-top: 15px;
+  }
+
+  .reasons-action button {
+    max-width: 100%;
+    padding-inline: 16px;
+  }
+
+  .cake-header .reasons-ribbon {
+    margin-inline: 14px;
+  }
+
+  .cake-stage {
+    padding-inline: 4px;
+  }
+
+  .cake-panel .cake {
+    width: 90%;
+  }
+
+  .cake-panel .cake-candles {
+    width: min(95%, 260px);
+  }
+
+  .cake-panel .candle {
+    max-width: 48px;
+  }
+
+  .letter-panel .letter-content {
+    width: 94%;
+  }
+
+  .letter-panel .letter-body {
+    font-size: 14px;
+    line-height: 1.45;
+    gap: 9px;
+  }
+
+  .letter-panel .letter-paper {
+    padding-bottom: 37px;
+  }
+
+  .letter-panel .letter-action {
+    margin-top: 10px;
+  }
+}
+
+.album-balloon {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .album-bg::before {
+    mask-image: linear-gradient(#000 34%, transparent 51%);
+  }
+
+  .album-title-row {
+    display: grid;
+    grid-template-columns: clamp(38px, 13vw, 62px) minmax(0, 1fr) clamp(38px, 13vw, 62px);
+    width: 100%;
+    align-items: center;
+  }
+
+  .album-title-row h1 {
+    padding-inline: 0;
+    font-size: clamp(24px, 6.5vw, 34px);
+    line-height: 1.1;
+  }
+
+  .album-title-row h1 svg {
+    display: none;
+  }
+
+  .album-balloon {
+    display: block;
+    width: 100%;
+  }
+}

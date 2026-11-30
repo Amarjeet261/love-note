@@ -1,0 +1,188 @@
+﻿.cake-panel {
+  max-width: 792px;
+  padding-top: 14px;
+  padding-bottom: 49px;
+  background: #f3e5fc url('/five-bg.png') center / 103% 104% no-repeat;
+}
+
+.cake-header {
+  width: 100%;
+  margin-bottom: 17px;
+}
+
+.cake-header h1 {
+  color: #260c50;
+  font-size: clamp(1.55rem, 5.5vw, 2.65rem);
+}
+
+.cake-header .reasons-ribbon p {
+  padding-inline: 16px;
+  font-size: clamp(1.2rem, 3.9vw, 1.65rem);
+}
+
+.cake-stage {
+  max-width: 550px;
+  padding: 34px 12px 5px;
+  background: none;
+  overflow: visible;
+}
+
+.cake-stage::before {
+  border-radius: 49% 49% 29% 29% / 58% 58% 25% 25%;
+  background:
+    radial-gradient(circle at 50% 26%, #7442b5 0 23%, transparent 23.4%),
+    radial-gradient(circle at 34% 30%, #9157cd 0 20%, transparent 20.4%),
+    radial-gradient(circle at 66% 30%, #9157cd 0 20%, transparent 20.4%),
+    radial-gradient(ellipse at 50% 72%, #b581eb 1%, #8d57c9 49%, transparent 49.5%);
+  transition: opacity 650ms;
+}
+
+.cake-stage.lights-on::before {
+  opacity: 0.55;
+}
+
+.cake {
+  max-width: 305px;
+}
+
+.cake-candles {
+  width: min(76%, 225px);
+}
+
+.candle-stick {
+  width: clamp(8px, 2vw, 14px);
+  height: 54px;
+  border-radius: 4px 4px 0 0;
+  background: repeating-linear-gradient(135deg, #fff3ff 0 5px, #ff5fa0 5px 10px);
+  box-shadow: inset -3px 0 #bb337d33;
+}
+
+.candle-flame {
+  bottom: 58px;
+}
+
+.cake-top {
+  z-index: 2;
+  height: 65px;
+  margin-top: -2px;
+  border-radius: 23px 23px 13px 13px;
+  background:
+    radial-gradient(ellipse at 50% 0, #fff0f4 0 57%, transparent 60%) 0 15px / 35px 29px repeat-x,
+    linear-gradient(#fff6fa 0 25%, transparent 26%),
+    linear-gradient(#ffddc7 50%, #ffab9e);
+  box-shadow: 0 4px 5px #9b4e7e55, inset 0 -4px #f49b8780;
+  text-align: center;
+}
+
+.cake-top span {
+  color: #d899eb;
+  font-size: 20px;
+  word-spacing: 8px;
+  text-shadow: 1px 1px #fa928d;
+}
+
+.cake-base {
+  z-index: 1;
+  display: flex;
+  justify-content: space-evenly;
+  height: 67px;
+  margin-top: -6px;
+  padding-top: 1px;
+  border-radius: 17px 17px 21px 21px;
+  background:
+    radial-gradient(circle, #f9dfff 0 2px, transparent 3px) 3px 16px / 22px 17px,
+    linear-gradient(#e5a8f5, #b574e2 76%, #a961d6);
+  box-shadow: inset 0 -6px #9c50c74d;
+}
+
+.cake-base span {
+  width: 29%;
+  height: 34px;
+  border-bottom: 6px solid #ffd0ef;
+  border-radius: 0 0 50% 50%;
+  color: #f85eaa;
+  font-size: 31px;
+  line-height: 1;
+  text-shadow: 1px 3px #ba3b8a80;
+  text-align: center;
+}
+
+.cake-plate {
+  z-index: 1;
+  height: 19px;
+  margin-top: -4px;
+  border-radius: 40% 40% 44% 44%;
+  background: linear-gradient(#fff, #e7caef);
+  box-shadow: 0 4px 6px #60379535;
+}
+
+.cake-stand {
+  width: 56%;
+  height: 43px;
+  margin-top: -4px;
+  border-radius: 15% 15% 36% 36% / 10% 10% 38% 38%;
+  background: linear-gradient(90deg, #d5afe9, #ffedfc 49%, #d8b3eb);
+  box-shadow: 0 4px 7px #71399744;
+  text-align: center;
+}
+
+.cake-stand span {
+  position: relative;
+  z-index: 2;
+  top: -25px;
+  font-size: 49px;
+}
+
+.cake-sparkle,
+.cake-gift {
+  position: absolute;
+  pointer-events: none;
+}
+
+.cake-sparkle {
+  top: 46%;
+  width: 16px;
+}
+
+.cake-sparkle-left {
+  left: 15%;
+}
+
+.cake-sparkle-right {
+  right: 15%;
+}
+
+.cake-gift {
+  bottom: 5px;
+  font-size: clamp(42px, 9.5vw, 84px);
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px #964bc45e);
+}
+
+.cake-gift-left {
+  left: -2%;
+  transform: rotate(-13deg);
+}
+
+.cake-gift-right {
+  right: -2%;
+  transform: rotate(13deg);
+}
+
+.cake-action {
+  margin-top: 13px;
+}
+
+@media (max-width: 479px) {
+  .cake-gift {
+    display: none;
+  }
+
+  .cake {
+    width: 83%;
+  }
+
+  .cake-stage {
+    padding-top: 17px;
+  }
+}

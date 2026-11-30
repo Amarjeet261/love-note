@@ -1,16 +1,36 @@
-# React + Vite
+# birthday-note
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small birthday surprise for a best friend: an envelope, a hello page with music,
+a photo album, reasons she's your best friend, a cake with candles to blow out, and a letter.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Then open the address that Vite prints (usually http://localhost:5173).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Make it yours
 
-## Expanding the Oxlint configuration
+Open [`src/config.js`](src/config.js).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+| What | How |
+| --- | --- |
+| Names | Change `friendName` and `yourName` at the top. |
+| Photos | Put images in `public/photos/`, then set `src: '/photos/1.jpg'` for each photo. |
+| Captions and letter | Edit the text in `album` and `letter`. |
+| Song | Save your file as `public/song.mp3`, then set `url: '/song.mp3'`. |
+| Candles | Set `cake.candles` to a number from 1 to 10. |
+
+Anything you put in `public/` is visible to anyone who can open the site or the
+repository. Check with your friend before publishing photos of them.
+
+## Build for hosting
+
+```bash
+npm run build
+```
+
+Upload the `dist/` folder to a static host.

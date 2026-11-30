@@ -1,0 +1,272 @@
+﻿.letter-panel {
+  max-width: 510px;
+  padding-top: 8px;
+  padding-bottom: 57px;
+  background: #f0e1fc url('/six-bg.png') center / 103% 103% no-repeat;
+}
+
+.letter-panel nav {
+  margin-bottom: 44px;
+}
+
+.letter-panel nav button {
+  min-height: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+
+.letter-panel nav span {
+  width: 7px;
+  height: 7px;
+}
+
+.letter-panel nav span[aria-current='step'] {
+  width: 18px;
+}
+
+.letter-content {
+  width: 100%;
+  max-width: 338px;
+  color: #421875;
+}
+
+.letter-envelope {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: min(21%, 71px);
+}
+
+.letter-paper {
+  position: relative;
+  padding: 25px clamp(15px, 5vw, 26px) 34px;
+  border: 2px solid #fff9;
+  border-radius: 29px 29px 18px 18px;
+  background: linear-gradient(#f9edff, #fff5fc 76%);
+  box-shadow: 0 3px 12px #8746b72e;
+}
+
+.letter-paper::before {
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed #ddb7f4;
+  border-radius: 22px 22px 13px 13px;
+  content: '';
+  pointer-events: none;
+}
+
+.letter-medallion {
+  position: absolute;
+  top: -41px;
+  left: 50%;
+  display: grid;
+  width: 66px;
+  height: 66px;
+  isolation: isolate;
+  place-items: center;
+  transform: translateX(-50%);
+}
+
+.letter-medallion::before {
+  position: absolute;
+  z-index: -1;
+  width: min(40vw, 183px);
+  height: 29px;
+  background: linear-gradient(#ffd0e9, #f57cbd 49%, #ffafd8);
+  clip-path: polygon(0 15%, 21% 0, 50% 15%, 79% 0, 100% 15%, 94% 50%, 99% 100%, 78% 70%, 50% 80%, 22% 70%, 1% 100%, 6% 50%);
+  content: '';
+}
+
+.letter-medallion span {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  border: 4px double #fff3dd;
+  border-radius: 50%;
+  background: radial-gradient(circle at 45% 38%, #fff8f3, #ffd3e4 69%, #f2a1c4);
+  box-shadow: 0 3px 5px #a84a854d;
+  font-size: 32px;
+}
+
+.letter-medallion > svg {
+  position: absolute;
+  top: -5px;
+  color: #f34c9c;
+}
+
+.letter-medallion img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.letter-greeting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  font: 700 clamp(27px, 8vw, 36px)/1.05 var(--font-handwritten);
+}
+
+.letter-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 2px 0 11px;
+  color: #f658a8;
+}
+
+.letter-rule::before,
+.letter-rule::after {
+  width: 52px;
+  height: 5px;
+  border-top: 2px solid #f658a8;
+  border-radius: 50%;
+  content: '';
+}
+
+.letter-body {
+  display: grid;
+  gap: 6px;
+  font-size: clamp(12px, 2.65vw, 13px);
+  font-weight: 500;
+  line-height: 1.38;
+}
+
+.letter-signature {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+  color: #f54ca5;
+}
+
+.letter-signature svg {
+  flex: none;
+}
+
+.letter-sign-off,
+.letter-postscript {
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.letter-sign-off {
+  margin-top: 13px;
+}
+
+.letter-postscript {
+  margin-bottom: 12px;
+}
+
+.letter-signature p {
+  padding: 1px 11px;
+  border-radius: 8px 5px;
+  background: #f8cfef;
+  color: #63249a;
+  text-align: center;
+  font: 700 23px/1.1 var(--font-handwritten);
+}
+
+.letter-stickers {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.letter-stickers > div {
+  display: grid;
+  width: min(28%, 63px);
+  height: 53px;
+  place-items: center;
+  border: 1px solid #f2d9f7;
+  border-radius: 12px;
+  background: #fcedfc;
+  box-shadow: 0 2px 3px #9c51bf3b;
+}
+
+.letter-sticker {
+  width: min(46px, 100%);
+  aspect-ratio: 1;
+  background: url('/last-icon.png') left center / 300% 100% no-repeat;
+}
+
+.letter-sticker-cake {
+  background-position: center;
+}
+
+.letter-sticker-envelope {
+  background-position: right center;
+}
+
+.letter-reason {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  border-radius: 11px;
+  background: #f4e0fc;
+  padding: 3px 7px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.letter-reason span,
+.letter-reason svg {
+  width: 25px;
+  height: 25px;
+  flex: none;
+}
+
+.letter-pocket {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 122%;
+  max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.letter-pocket-back {
+  z-index: -1;
+}
+
+/* Keep the opening and heart seal in front of the paper. */
+.letter-pocket-front {
+  clip-path: polygon(
+    0 28%, 6% 31%, 28% 59%, 34% 60%, 43% 64%,
+    43% 52%, 57% 52%, 57% 64%, 66% 60%, 72% 59%,
+    94% 31%, 100% 28%, 100% 100%, 0 100%
+  );
+}
+
+.letter-action {
+  margin-top: 11px;
+  align-items: center;
+}
+
+.letter-action button {
+  gap: 8px;
+  margin-top: 0;
+  padding: 7px 22px;
+  font-size: 13px;
+}
+
+@media (max-width: 479px) {
+  .letter-panel .letter-action .reasons-rays {
+    display: block;
+  }
+}
+
+@media (max-width: 359px) {
+  .letter-paper {
+    padding-inline: 15px;
+  }
+}
